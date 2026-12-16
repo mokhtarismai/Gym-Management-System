@@ -66,6 +66,25 @@
             </main>
         </div>
     </div>
+    <div class="toasts" role="status" aria-live="polite">
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="toast-r">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>@successMessage</span>
+                <button type="button" aria-label="Close">&times;</button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="toast-r error">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span>@errorMessage</span>
+                <button type="button" aria-label="Close">&times;</button>
+            </div>
+        }
+    </div>
 
     <script src="~/assets/js/site.js"></script>
 </body>
